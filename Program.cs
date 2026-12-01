@@ -91,11 +91,7 @@ namespace ImportadorMovimientos
                     continue;
                 }
 
-                
-
-                Console.WriteLine(
-                    $"Línea {numeroLinea}: cliente válido."
-                );
+            
                 //valido movimiento
                 var tipoMovimiento = contexto.TiposMovimientos
                         .FirstOrDefault(t => t.Codigo == datos[2]);
@@ -110,8 +106,7 @@ namespace ImportadorMovimientos
 
                     continue;
                 }
-                Console.WriteLine($"Línea {numeroLinea}: tipo válido.");
-
+         
                 //valido fecha
                 if (!DateOnly.TryParse(datos[1], out DateOnly fecha))
                 {
@@ -123,10 +118,6 @@ namespace ImportadorMovimientos
 
                     continue;
                 }
-
-                Console.WriteLine(
-                    $"Línea {numeroLinea}: fecha válida."
-                );
 
                 //valido importe
                 if (!decimal.TryParse( datos[3],NumberStyles.Any, CultureInfo.InvariantCulture,out decimal importe))
